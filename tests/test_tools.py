@@ -1,6 +1,7 @@
 import unittest
 from io import StringIO
 from pathlib import Path
+from statistics import StatisticsError
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
@@ -33,6 +34,15 @@ class ToolsTests(unittest.TestCase):
         self.assertEqual(numbers.parse_number("1.2e-2"), 0.012)
         with self.assertRaises(ValueError):
             numbers.mean([])
+
+    def test_median(self):
+        data = [3, 1, 2]
+        self.assertEqual(numbers.median(data), 2)
+        self.assertEqual(data, [3, 1, 2])
+        self.assertEqual(numbers.median(iter([1, 4])), 2.5)
+        self.assertEqual(numbers.median([1.5, -2, 1.5]), 1.5)
+        with self.assertRaises(StatisticsError):
+            numbers.median([])
 
     def test_strings(self):
         self.assertEqual(stringtools.clean_spaces(" a  b\tc "), "a b c")

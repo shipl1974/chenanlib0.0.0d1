@@ -47,10 +47,12 @@ Each function lives in its own file and is exported by its package's
 | [chenanoriginal.IOtools](chenanlib/chenanoriginal/IOtools/) | read_int, read_ints, print_lines |
 | [chenanoriginal.filetools](chenanlib/chenanoriginal/filetools/) | read_lines, write_lines, list_files |
 | [chenanoriginal.stringtools](chenanlib/chenanoriginal/stringtools/) | clean_spaces, between, is_palindrome |
-| [int_float_edition](chenanlib/int_float_edition/) | find_max, find_min, mean, parse_number |
+| [int_float_edition](chenanlib/int_float_edition/) | find_max, find_min, mean, median, parse_number |
 
 Array extrema accept comparable list or tuple items. Numeric extrema also
 accept one-shot iterators. Empty extrema and means raise ValueError.
+`median` accepts one-shot iterators too and raises `statistics.StatisticsError`
+for empty input.
 The parity filters preserve order and return lists. For missing dictionary
 keys, use `from chenanlib.chenanoriginal import MISSING` and compare by identity.
 
