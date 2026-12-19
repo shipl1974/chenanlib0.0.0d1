@@ -67,3 +67,14 @@ class ToolsTests(unittest.TestCase):
             self.assertEqual(filetools.list_files(folder, "*.txt"), [path])
             filetools.write_lines(path, ["new"], overwrite=True)
             self.assertEqual(filetools.read_lines(path), ["new"])
+
+    def test_count_lines(self):
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "sample.txt"
+            for text, count in [("", 0), ("a\n\nb", 3), ("a\n", 1)]:
+                with self.subTest(text=text):
+                    path.write_text(text, encoding="utf-8")
+                    self.assertEqual(filetools.count_lines(path), count)
+
+            path.write_text("first\nsecond", encoding="utf-16")
+            self.assertEqual(filetools.count_lines(str(path), encoding="utf-16"), 2)

@@ -45,7 +45,7 @@ Each function lives in its own file and is exported by its package's
 | [chenanoriginal.arraytools](chenanlib/chenanoriginal/arraytools/) | find_max, find_min, find_odd, find_even, unique, chunks |
 | [chenanoriginal.mathtools](chenanlib/chenanoriginal/mathtools/) | clamp, digit_sum, is_square |
 | [chenanoriginal.IOtools](chenanlib/chenanoriginal/IOtools/) | read_int, read_ints, print_lines |
-| [chenanoriginal.filetools](chenanlib/chenanoriginal/filetools/) | read_lines, write_lines, list_files |
+| [chenanoriginal.filetools](chenanlib/chenanoriginal/filetools/) | count_lines, read_lines, write_lines, list_files |
 | [chenanoriginal.stringtools](chenanlib/chenanoriginal/stringtools/) | clean_spaces, between, is_palindrome |
 | [int_float_edition](chenanlib/int_float_edition/) | find_max, find_min, mean, median, parse_number |
 
